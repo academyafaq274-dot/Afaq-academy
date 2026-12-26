@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة آفاق التعليمية | بوابتك نحو العلم والمستقبل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #071d49;
+      --navy: #0e337a;
+      --navy-light: #1a4ea8;
+      --gold: #f5b92a;
+      --gold-hover: #e0a518;
+      --bg-light: #f0f4fa;
+      --card-bg: #ffffff;
+      --text-dark: #0f2347;
+      --text-muted: #4a5d7c;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(180deg, #e7eef8 0%, #f5f8fd 100%);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* ===== Header / Navbar ===== */
+    .navbar {
+      background: var(--navy-dark);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(7, 29, 73, 0.25);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.4rem;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #e4ecff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      background: linear-gradient(135deg, #d7e7fb 0%, #eef5ff 50%, #c8dcf7 100%);
+      padding: 50px 20px 40px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .hero-text {
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 6px 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 12px 0 22px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--navy-dark);
+      line-height: 1.25;
+    }
+
+    .hero-text p {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--navy-dark);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 12px 32px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(245, 185, 42, 0.4);
+      transition: transform 0.2s, background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-hover);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      background: linear-gradient(145deg, var(--navy-dark), var(--navy-light));
+      color: #fff;
+      padding: 32px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(7, 29, 73, 0.2);
+      border: 2px solid rgba(245, 185, 42, 0.4);
+    }
+
+    .hero-visual .emoji-big {
+      font-size: 4rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-visual h3 {
+      color: var(--gold);
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .countries-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .country-pill {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* ===== Section Title Pill ===== */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 10px;
+    }
+
+    .section-title-wrap {
+      text-align: center;
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .section-title-wrap::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      z-index: 0;
+    }
+
+    .section-title {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 8px 34px;
+      border-radius: 999px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(7, 29, 73, 0.2);
+    }
+
+    /* ===== Specializations Grid (4 Cards) ===== */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .spec-card {
+      background: linear-gradient(160deg, var(--navy-dark), var(--navy-light));
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 26px 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(7, 29, 73, 0.15);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.2s;
+    }
+
+    .spec-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .spec-icon {
+      font-size: 2.8rem;
+    }
+
+    .spec-card h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .spec-card p {
+      font-size: 0.92rem;
+      color: #dce7ff;
+    }
+
+    .btn-light {
+      background: #fff6dc;
+      color: var(--navy-dark);
+      text-decoration: none;
+      padding: 7px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: 1px solid var(--gold);
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-light:hover {
+      background: var(--gold);
+    }
+
+    /* ===== Stages & Country Grid ===== */
+    .stages-wrapper {
+      display: grid;
+      grid-template-columns: 3fr 1.1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .stage-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(7, 29, 73, 0.08);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #d5e1f5;
+    }
+
+    .stage-header {
+      color: #fff;
+      padding: 14px 12px;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .stage-primary .stage-header { background: linear-gradient(135deg, #1d74d8, #3d95f5); }
+    .stage-prep .stage-header { background: linear-gradient(135deg, #2d8a34, #4eb154); }
+    .stage-sec .stage-header { background: linear-gradient(135deg, #6228a8, #8c48d8); }
+
+    .stage-body {
+      padding: 18px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stage-body p {
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .country-box {
+      background: #e5eefb;
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid #cad8f0;
+      text-align: center;
+    }
+
+    .country-box h3 {
+      font-size: 1.15rem;
+      color: var(--navy-dark);
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .country-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .country-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .country-card:hover,
+    .country-card.selected {
+      border-color: var(--gold);
+      transform: scale(1.02);
+    }
+
+    /* ===== Features Strip ===== */
+    .features-bar {
+      max-width: 1200px;
+      margin: 34px auto;
+      padding: 0 20px;
+    }
+
+    .features-grid {
+      background: #e8effa;
+      border: 1px solid #cfddf5;
+      border-radius: var(--radius);
+      padding: 20px 14px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      text-align: center;
+    }
+
+    .feature-item {
+      padding: 8px;
+      border-left: 1px solid #c5d4ee;
+    }
+
+    .feature-item:last-child {
+      border-left: none;
+    }
+
+    .feature-item .f-icon {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-item h4 {
+      font-size: 0.95rem;
+      color: var(--navy-dark);
+      font-weight: 800;
+    }
+
+    .feature-item p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== Footer CTA ===== */
+    footer {
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 24px 20px;
+      border-top: 4px solid var(--gold);
+      margin-top: 30px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .footer-slogan {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 992px) {
+      .hero-container { grid-template-columns: 1fr; }
+      .specs-grid { grid-template-columns: repeat(2, 1fr); }
+      .stages-wrapper { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature-item { border-left: none; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-container { justify-content: center; }
+      .nav-links { justify-content: center; gap: 12px; }
+      .specs-grid { grid-template-columns: 1fr; }
+      .stages-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .footer-container { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">🎓 <span>آفاق</span> AFAQ</a>
+      <ul class="nav-links">
+        <li><a href="#" class="active">الرئيسية</a></li>
+        <li><a href="#specializations">التخصصات</a></li>
+        <li><a href="#stages">المراحل الدراسية</a></li>
+        <li><a href="#features">عن آفاق</a></li>
+        <li><a href="#contact">المدرسين</a></li>
+        <li><a href="#contact">المساعدة</a></li>
+      </ul>
+      <button class="lang-btn" onclick="alert('سيتم تفعيل النسخة الإنجليزية قريباً')">🌐 العربية | English</button>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي Hero -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-text">
+        <h1>منصة آفاق التعليمية</h1>
+        <p>بوابتك نحو العلم والمستقبل</p>
+        <div class="hero-badge">تعليم متميز .. في كل مكان</div>
+        <br />
+        <a href="#specializations" class="btn-primary">ابدأ الآن ⬅</a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="emoji-big">👨‍🎓💻</div>
+        <h3>تعلم بذكاء .. حقق مستقبلك</h3>
+        <p>مناهج متكاملة وشرح مبسط لجميع المراحل الدراسية والتخصصات الحديثة</p>
+        <div class="countries-strip">
+          <span class="country-pill">🇪🇬 مصر</span>
+          <span class="country-pill">🇸🇦 السعودية</span>
+          <span class="country-pill">🇰🇼 الكويت</span>
+          <span class="country-pill">🇦🇪 الإمارات</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- التخصصات المتاحة -->
+  <section id="specializations" class="section">
+    <div class="section-title-wrap">
+      <h2 class="section-title">التخصصات المتاحة</h2>
+    </div>
+    <div class="specs-grid">
+      <div class="spec-card">
+        <div class="spec-icon">💻</div>
+        <h3>البرمجة</h3>
+        <p>من الصفر إلى الاحتراف</p>
+        <button class="btn-light" onclick="openCourse('البرمجة')">استكشف الآن ⬅</button>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-icon">🌍</div>
+        <h3>اللغات</h3>
+        <p>تحدث بثقة .. وتواصل بسهولة</p>
+        <button class="btn-light" onclick="openCourse('اللغات')">استكشف الآن ⬅</button>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-icon">🔤</div>
+        <h3>تأسيس الأطفال</h3>
+        <p>بداية قوية لمستقبل مشرق</p>
+        <button class="btn-light" onclick="openCourse('تأسيس الأطفال')">استكشف الآن ⬅</button>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-icon">📖</div>
+        <h3>القرآن الكريم</h3>
+        <p>تعلم وتدبر .. بكل سهولة</p>
+        <button class="btn-light" onclick="openCourse('القرآن الكريم')">استكشف الآن ⬅</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- المراحل الدراسية واختيار الدولة -->
+  <section id="stages" class="section">
+    <div class="section-title-wrap">
+      <h2 class="section-title">المراحل الدراسية والمناهج</h2>
+    </div>
+
+    <div class="stages-wrapper">
+      <div class="stages-grid">
+        <div class="stage-card stage-primary">
+          <div class="stage-header">الابتدائي</div>
+          <div class="stage-body">
+            <p>عربي - إنجليزي - رياضيات - علوم - دراسات - تربية إسلامية</p>
+            <button class="btn-light" onclick="openCourse('المرحلة الابتدائية')">عرض المواد ⬅</button>
+          </div>
+        </div>
+
+        <div class="stage-card stage-prep">
+          <div class="stage-header">الإعدادي</div>
+          <div class="stage-body">
+            <p>عربي - إنجليزي - رياضيات - علوم - دراسات - تربية إسلامية</p>
+            <button class="btn-light" onclick="openCourse('المرحلة الإعدادية')">عرض المواد ⬅</button>
+          </div>
+        </div>
+
+        <div class="stage-card stage-sec">
+          <div class="stage-header">الثانوي</div>
+          <div class="stage-body">
+            <p>عربي - إنجليزي - رياضيات - فيزياء - كيمياء - أحياء - تاريخ وجغرافيا</p>
+            <button class="btn-light" onclick="openCourse('المرحلة الثانوية')">عرض المواد ⬅</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="country-box">
+        <h3>📍 اختر دولتك</h3>
+        <div class="country-grid">
+          <div class="country-card selected" onclick="selectCountry(this, 'مصر')">🇪🇬 مصر</div>
+          <div class="country-card" onclick="selectCountry(this, 'السعودية')">🇸🇦 السعودية</div>
+          <div class="country-card" onclick="selectCountry(this, 'الكويت')">🇰🇼 الكويت</div>
+          <div class="country-card" onclick="selectCountry(this, 'الإمارات')">🇦🇪 الإمارات</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- المميزات -->
+  <section id="features" class="features-bar">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="f-icon">👥</div>
+        <h4>مدرسين متميزين</h4>
+        <p>في جميع التخصصات</p>
+      </div>
+      <div class="feature-item">
+        <div class="f-icon">▶️</div>
+        <h4>دروس مباشرة ومسجلة</h4>
+        <p>بجودة عالية</p>
+      </div>
+      <div class="feature-item">
+        <div class="f-icon">📊</div>
+        <h4>متابعة وتقارير</h4>
+        <p>شاملة لولي الأمر</p>
+      </div>
+      <div class="feature-item">
+        <div class="f-icon">🛡️</div>
+        <h4>مدفوعات آمنة</h4>
+        <p>واشتراك شهري فقط</p>
+      </div>
+      <div class="feature-item">
+        <div class="f-icon">🎧</div>
+        <h4>دعم فني</h4>
+        <p>على مدار الساعة</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <footer id="contact">
+    <div class="footer-container">
+      <div class="logo">🎓 <span>آفاق</span></div>
+      <div class="footer-slogan">آفاق .. لأن طموحك يستحق الأفضل 💛</div>
+      <button class="btn-primary" onclick="alert('أهلاً بك! للتسجيل والاشتراك تواصل معنا عبر واتساب أو البريد الإلكتروني.')">👑 اشترك الآن</button>
+    </div>
+  </footer>
+
+  <script>
+    function selectCountry(el, name) {
+      document.querySelectorAll('.country-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      alert('تم اختيار مناهج دولة: ' + name);
+    }
+
+    function openCourse(title) {
+      alert('سيتم فتح قسم: ' + title + ' (يمكنك لاحقاً ربطه برابط واتساب أو صفحة الدروس).');
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة آفاق التعليمية | بوابتك نحو العلم والمستقبل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #071d49;
+      --navy: #0e337a;
+      --navy-light: #1a4ea8;
+      --gold: #f5b92a;
+      --gold-hover: #e0a518;
+      --bg-light: #f0f4fa;
+      --card-bg: #ffffff;
+      --text-dark: #0f2347;
+      --text-muted: #4a5d7c;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(180deg, #e7eef8 0%, #f5f8fd 100%);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* ===== Header / Navbar ===== */
+    .navbar {
+      background: var(--navy-dark);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(7, 29, 73, 0.25);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.4rem;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #e4ecff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      background: linear-gradient(135deg, #d7e7fb 0%, #eef5ff 50%, #c8dcf7 100%);
+      padding: 50px 20px 40px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .hero-text {
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 6px 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 12px 0 22px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--navy-dark);
+      line-height: 1.25;
+    }
+
+    .hero-text p {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--navy-dark);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 12px 32px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(245, 185, 42, 0.4);
+      transition: transform 0.2s, background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-hover);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      background: linear-gradient(145deg, var(--navy-dark), var(--navy-light));
+      color: #fff;
+      padding: 32px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(7, 29, 73, 0.2);
+      border: 2px solid rgba(245, 185, 42, 0.4);
+    }
+
+    .hero-visual .emoji-big {
+      font-size: 4rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-visual h3 {
+      color: var(--gold);
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .countries-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .country-pill {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* ===== Section Title Pill ===== */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 10px;
+    }
+
+    .section-title-wrap {
+      text-align: center;
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .section-title-wrap::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      z-index: 0;
+    }
+
+    .section-title {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 8px 34px;
+      border-radius: 999px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(7, 29, 73, 0.2);
+    }
+
+    /* ===== Specializations Grid (4 Cards) ===== */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .spec-card {
+      background: linear-gradient(160deg, var(--navy-dark), var(--navy-light));
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 26px 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(7, 29, 73, 0.15);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.2s;
+    }
+
+    .spec-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .spec-icon {
+      font-size: 2.8rem;
+    }
+
+    .spec-card h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .spec-card p {
+      font-size: 0.92rem;
+      color: #dce7ff;
+    }
+
+    .btn-light {
+      background: #fff6dc;
+      color: var(--navy-dark);
+      text-decoration: none;
+      padding: 7px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: 1px solid var(--gold);
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-light:hover {
+      background: var(--gold);
+    }
+
+    /* ===== Stages & Country Grid ===== */
+    .stages-wrapper {
+      display: grid;
+      grid-template-columns: 3fr 1.1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .stage-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(7, 29, 73, 0.08);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #d5e1f5;
+    }
+
+    .stage-header {
+      color: #fff;
+      padding: 14px 12px;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .stage-primary .stage-header { background: linear-gradient(135deg, #1d74d8, #3d95f5); }
+    .stage-prep .stage-header { background: linear-gradient(135deg, #2d8a34, #4eb154); }
+    .stage-sec .stage-header { background: linear-gradient(135deg, #6228a8, #8c48d8); }
+
+    .stage-body {
+      padding: 18px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stage-body p {
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .country-box {
+      background: #e5eefb;
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid #cad8f0;
+      text-align: center;
+    }
+
+    .country-box h3 {
+      font-size: 1.15rem;
+      color: var(--navy-dark);
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .country-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .country-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .country-card:hover,
+    .country-card.selected {
+      border-color: var(--gold);
+      transform: scale(1.02);
+    }
+
+    /* ===== Features Strip ===== */
+    .features-bar {
+      max-width: 1200px;
+      margin: 34px auto;
+      padding: 0 20px;
+    }
+
+    .features-grid {
+      background: #e8effa;
+      border: 1px solid #cfddf5;
+      border-radius: var(--radius);
+      padding: 20px 14px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      text-align: center;
+    }
+
+    .feature-item {
+      padding: 8px;
+      border-left: 1px solid #c5d4ee;
+    }
+
+    .feature-item:last-child {
+      border-left: none;
+    }
+
+    .feature-item .f-icon {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-item h4 {
+      font-size: 0.95rem;
+      color: var(--navy-dark);
+      font-weight: 800;
+    }
+
+    .feature-item p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== Footer CTA ===== */
+    footer {
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 24px 20px;
+      border-top: 4px solid var(--gold);
+      margin-top: 30px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .footer-slogan {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 992px) {
+      .hero-container { grid-template-columns: 1fr; }
+      .specs-grid { grid-template-columns: repeat(2, 1fr); }
+      .stages-wrapper { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature-item { border-left: none; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-container { justify-content: center; }
+      .nav-links { justify-content: center; gap: 12px; }
+      .specs-grid { grid-template-columns: 1fr; }
+      .stages-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .footer-container { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">🎓 <span>آفاق</span> AFAQ</a>
+      <ul class="nav-links">
+        <li><a href="#" class="active">الرئيسية</a></li>
+        <li><a href="#specializations">التخصصات</a></li>
+        <li><a href="#stages">المراحل الدراسية</a></li>
+        <li><a href="#features">عن آفاق</a></li>
+        <li><a href="#contact">المدرسين</a></li>
+        <li><a href="#contact">المساعدة</a></li>
+      </ul>
+      <button class="lang-btn" onclick="alert('سيتم تفعيل النسخة الإنجليزية قريباً')">🌐 العربية | English</button>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي Hero -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-text">
+        <h1>منصة آفاق التعليمية</h1>
+        <p>بوابتك نحو العلم والمستقبل</p>
+        <div class="hero-badge">تعليم متميز .. في كل مكان</div>
+        <br />
+        <a href="#specializations" class="btn-primary">ابدأ الآن ⬅</a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="emoji-big">👨‍🎓💻</div>
+        <h3>تعلم بذكاء .. حقق مستقبلك</h3>
+        <p>مناهج متكاملة وشرح مبسط لجميع المراحل الدراسية والتخصصات الحديثة</p>
+        <div class="countries-strip">
+          <span class="country-pill">🇪🇬 مصر</span>
+          <span class="country-pill">🇸🇦 السعودية</span>
+          <span class="country-pill">🇰🇼 الكويت</span>
+          <span class="country-pill">🇦🇪 الإمارات</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- التخصصات المتاحة -->
+  <section id="specializations" class="section">
+    <div class="section-title-wrap">
+      <h2 class="section-title">التخصصات المتاحة</h2>
+    </div>
+    <div class="specs-grid">
+      <div class="spec-card">
+        <div class="spec-icon">💻</div>
+        <h3>البرمجة</h3>
+        <p>من الصفر إلى الاحتراف</p>
+        <button class="btn-light" onclick="openCourse('البرمجة')">استكشف الآن ⬅</button>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-icon">🌍</div>
+        <h3>اللغات</h3>
+        <p>تحدث بثقة .. وتواصل بسهولة</p>
+        <button class="btn-light" onclick="openCourse('اللغات')">استكشف الآن ⬅</button>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-icon">🔤</div>
+        <h3>تأسيس الأطفال</h3>
+        <p>بداية قوية لمستقبل مشرق</p>
+        <button class="btn-light" onclick="openCourse('تأسيس الأطفال')">استكشف الآن ⬅</button>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-icon">📖</div>
+        <h3>القرآن الكريم</h3>
+        <p>تعلم وتدبر .. بكل سهولة</p>
+        <button class="btn-light" onclick="openCourse('القرآن الكريم')">استكشف الآن ⬅</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- المراحل الدراسية واختيار الدولة -->
+  <section id="stages" class="section">
+    <div class="section-title-wrap">
+      <h2 class="section-title">المراحل الدراسية والمناهج</h2>
+    </div>
+
+    <div class="stages-wrapper">
+      <div class="stages-grid">
+        <div class="stage-card stage-primary">
+          <div class="stage-header">الابتدائي</div>
+          <div class="stage-body">
+            <p>عربي - إنجليزي - رياضيات - علوم - دراسات - تربية إسلامية</p>
+            <button class="btn-light" onclick="openCourse('المرحلة الابتدائية')">عرض المواد ⬅</button>
+          </div>
+        </div>
+
+        <div class="stage-card stage-prep">
+          <div class="stage-header">الإعدادي</div>
+          <div class="stage-body">
+            <p>عربي - إنجليزي - رياضيات - علوم - دراسات - تربية إسلامية</p>
+            <button class="btn-light" onclick="openCourse('المرحلة الإعدادية')">عرض المواد ⬅</button>
+          </div>
+        </div>
+
+        <div class="stage-card stage-sec">
+          <div class="stage-header">الثانوي</div>
+          <div class="stage-body">
+            <p>عربي - إنجليزي - رياضيات - فيزياء - كيمياء - أحياء - تاريخ وجغرافيا</p>
+            <button class="btn-light" onclick="openCourse('المرحلة الثانوية')">عرض المواد ⬅</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="country-box">
+        <h3>📍 اختر دولتك</h3>
+        <div class="country-grid">
+          <div class="country-card selected" onclick="selectCountry(this, 'مصر')">🇪🇬 مصر</div>
+          <div class="country-card" onclick="selectCountry(this, 'السعودية')">🇸🇦 السعودية</div>
+          <div class="country-card" onclick="selectCountry(this, 'الكويت')">🇰🇼 الكويت</div>
+          <div class="country-card" onclick="selectCountry(this, 'الإمارات')">🇦🇪 الإمارات</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- المميزات -->
+  <section id="features" class="features-bar">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="f-icon">👥</div>
+        <h4>مدرسين متميزين</h4>
+        <p>في جميع التخصصات</p>
+      </div>
+      <div class="feature-item">
+        <div class="f-icon">▶️</div>
+        <h4>دروس مباشرة ومسجلة</h4>
+        <p>بجودة عالية</p>
+      </div>
+      <div class="feature-item">
+        <div class="f-icon">📊</div>
+        <h4>متابعة وتقارير</h4>
+        <p>شاملة لولي الأمر</p>
+      </div>
+      <div class="feature-item">
+        <div class="f-icon">🛡️</div>
+        <h4>مدفوعات آمنة</h4>
+        <p>واشتراك شهري فقط</p>
+      </div>
+      <div class="feature-item">
+        <div class="f-icon">🎧</div>
+        <h4>دعم فني</h4>
+        <p>على مدار الساعة</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <footer id="contact">
+    <div class="footer-container">
+      <div class="logo">🎓 <span>آفاق</span></div>
+      <div class="footer-slogan">آفاق .. لأن طموحك يستحق الأفضل 💛</div>
+      <button class="btn-primary" onclick="alert('أهلاً بك! للتسجيل والاشتراك تواصل معنا عبر واتساب أو البريد الإلكتروني.')">👑 اشترك الآن</button>
+    </div>
+  </footer>
+
+  <script>
+    function selectCountry(el, name) {
+      document.querySelectorAll('.country-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      alert('تم اختيار مناهج دولة: ' + name);
+    }
+
+    function openCourse(title) {
+      alert('سيتم فتح قسم: ' + title + ' (يمكنك لاحقاً ربطه برابط واتساب أو صفحة الدروس).');
+    }
+  </script>
+</body>
+</html>
